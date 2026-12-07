@@ -48,7 +48,7 @@
 - [ ] 시연 영상
 
 ## 알려진 문제
-- 🔴 `server/claude_ai.py:21`: 면접용 claude 작업 폴더가 레포 안이라 루트 `CLAUDE.md` 를 면접관 AI 가 읽음 (확인됨)
+- ~~🔴 `server/claude_ai.py:21`: 면접용 claude 작업 폴더가 레포 안이라 루트 `CLAUDE.md` 를 면접관 AI 가 읽음~~ → 2026-12-07 수정 (LOG §3)
 - 🟠 `InterviewActivity.kt`: onSaveInstanceState 없음 (136행). 복원되면 진행 중 면접이 빈 화면이 되고 사라짐
 - 🟠 `InterviewActivity.kt:471`: 리포트 요청이 앱에서 시간 초과됐는데 서버는 리포트를 이미 만든 경우, [나중에] 가 입력창을 다시 열고 답변을 보내면 409. [종료] 를 다시 누르면 저장된 리포트가 나와 복구는 됨
 - 🟡 `net/ApiClient.kt:73`: 200 응답이 JSON 이 아니면 JSONException 이 감싸지지 않아 호출부에서 앱 종료
