@@ -8,6 +8,7 @@ import json
 import os
 import shutil
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 from typing import Optional, Tuple
@@ -18,7 +19,9 @@ from rules import AiError, Result, decide
 MODEL = os.environ.get("TRAINER_MODEL", "sonnet")
 TIMEOUT = int(os.environ.get("TRAINER_TIMEOUT", "80"))  # 앱의 읽기 제한(90초)보다 짧게
 RETRY_MIN_SECONDS = 20  # 답변 한 턴은 다시 시키는 것까지 합쳐 TIMEOUT 안에 끝낸다. 남은 시간이 이보다 적으면 다시 시키지 않는다
-WORK_DIR = Path(__file__).parent / "claude_work"  # 빈 폴더: 다른 프로젝트 설정이 섞이지 않게 한다
+# 빈 폴더에서 실행해 다른 프로젝트 설정이 섞이지 않게 한다. claude 는 실행 폴더부터 위로 CLAUDE.md 를 찾아 읽으므로
+# 레포 안에 두면 개발용 CLAUDE.md 가 면접 프롬프트에 섞인다. 그래서 레포 밖(임시 폴더)에 둔다.
+WORK_DIR = Path(os.environ.get("TRAINER_CLAUDE_DIR") or Path(tempfile.gettempdir()) / "interview-trainer-claude")
 MAX_RESUME_CHARS = 6000
 MAX_JOB_CHARS = 5000
 MAX_EXTRA_CHARS = 500
@@ -121,7 +124,7 @@ def call_claude(prompt: str, system: str, schema: dict, resume: Optional[str] = 
     if resume:
         cmd += ["--resume", resume]
 
-    WORK_DIR.mkdir(exist_ok=True)
+    WORK_DIR.mkdir(parents=True, exist_ok=True)
     try:
         r = subprocess.run(
             cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",

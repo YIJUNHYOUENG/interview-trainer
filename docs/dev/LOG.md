@@ -66,3 +66,68 @@
 - 실제 claude 호출
 - /voice/* 정상 경로
 - 앱 화면 (에뮬레이터 필요)
+
+
+## 2. 전체 코드 검증과 실사용 검증 (2026-12-07)
+
+### 무엇을
+- 앱·서버 전체 코드와 진짜 서버 연동을 한 번 더 확인. 소스 수정 없음
+- 진행 방식: reviewer(앱 전체) ∥ reviewer(서버 전체) 병렬 + 메인 세션이 진짜 서버(claude CLI sonnet, faster-whisper medium)와 Pixel_8 에뮬레이터(API 37)로 실사용 검증
+
+### 실사용 검증 결과 (전부 정상)
+- API: 혼합 면접(이력서 샘플, 주제 2·꼬리 1)
+  - 이력서 기반 질문, 주제·꼬리질문 수 규칙 준수
+  - 답변 1회 약 6~8초, 리포트 약 19초, 리포트에 conceptId 연결
+- 음성: Windows 합성 음성(16kHz) 16초 답변
+  - 인식 19초, 글자 정확
+  - 지표 계산: 분당 315음절, 군말 2회, 명료도 0.92, 음량 -21dB
+  - 리포트 음성 총평 생성. 무음 녹음은 422 로 마이크 안내
+- GitHub 분석: 이 프로젝트 레포 분석 성공 (요약·기술 스택·구조·예상 질문 8개)
+- 앱(에뮬레이터, 진짜 서버)
+  - 홈에 서버 연결 표시
+  - 오늘의 퀴즈 3문제 (2/3), 오답노트 추가·복습일 표시·홈 숫자 반영
+  - 면접 설정에서 GitHub 분석 → 첫 질문이 분석 결과에서 나옴
+  - 답변 → 별점·코멘트·꼬리질문 1/2, 중간 종료 → 리포트 45점, 히스토리 1회
+
+### 메인 세션이 확인한 새 문제
+- 🔴 `server/claude_ai.py:21`: 면접용 claude 작업 폴더가 레포 안(`server/claude_work`). §1 에서 추가한 레포 루트 `CLAUDE.md` 를 면접관 AI 가 읽음 (같은 플래그로 claude 를 실행해 확인). 개발용 지침이 면접 프롬프트에 섞임. 조치안: 작업 폴더를 레포 밖(임시 폴더)으로
+- 🟡 `server/repo_ai.py:38-41`: PC_PATH_RE 가 `https://` 의 `s:/` 에 걸림. 분석 결과에 URL 이 있으면 항목이 버려지고, 요약이면 분석 실패
+- 🟡 `concepts.json` sec-4 의 `\n\n` 이 에뮬레이터 개념 화면에 글자 그대로 보임 (§1 항목 확인됨)
+- 🟠 `InterviewActivity.kt`: onSaveInstanceState 없음 (136행은 savedInstanceState == null 일 때만 시작). 다크모드 전환·글꼴 변경·프로세스 종료 후 복원되면 진행 중 면접이 빈 화면이 되고 사라짐
+- 🟡 `net/ApiClient.kt:73`: 200 응답이 JSON 이 아니면 JSONException 이 ApiException 으로 감싸지지 않음. 호출부(InterviewSettingsActivity 분석·폴링·이력서)가 ApiException 만 잡아 앱 종료. 서버 주소를 다른 웹서버로 잘못 넣으면 재현
+- 🟡 `concept/LearningRepository.kt:152-155`: answerDaily 가 호출 시점 날짜로 세트를 찾아, 자정을 넘겨 풀면 답이 저장 안 됨
+
+### reviewer 지적 중 메인 미확인 (확인필요)
+- (확인필요) 앱: 로컬 네트워크 권한 거절 시 onResume 마다 재요청 반복 (`BaseActivity.kt:65-86`)
+- (확인필요) 앱: 퀴즈 [결과 보기] 연타 시 중복 기록
+- (확인필요) 앱: 마이크 권한 거절 후 재요청 없음, startRecording 예외 미처리 (`WavRecorder.kt:103`)
+- (확인필요) 앱: fallbackToDestructiveMigration
+- (확인필요) 서버: repo_ai `--setting-sources user` 로 사용자 설정 영향. 현재 PC 사용자 설정엔 Read 허용 규칙 없음 (메인 확인). 프로젝트 CLAUDE.md 는 안 읽음 (§3 확인)
+- (확인필요) 서버: 동시 분석 수 제한 없음
+- (확인필요) 서버: 업로드를 메모리에 다 읽은 뒤 크기 검사
+- (확인필요) 서버: 타임아웃 시 자식 프로세스만 종료 (Windows 프로세스 트리)
+- (확인필요) 서버: AI 응답 타입 방어 부족 (`claude_ai.py:282`, `306-326`)
+- (확인필요) 서버: 세션·로그(이력서 포함) 만료 없음
+- (확인필요) 서버: 인증 없는 0.0.0.0 바인딩
+
+### 하지 못한 시험
+- 실제 사람 목소리 (에뮬레이터 마이크)
+- 실기기
+- 권한 거절 흐름
+
+## 3. 면접용 claude 작업 폴더를 레포 밖으로 (2026-12-07)
+
+§2 의 🔴 조치.
+
+### 바꾼 것
+- `server/claude_ai.py`: `WORK_DIR` 를 `server/claude_work` 에서 임시 폴더의 `interview-trainer-claude` 로. 환경변수 `TRAINER_CLAUDE_DIR` 로 바꿀 수 있음. `mkdir(parents=True)`
+- `docs/DESIGN.md` 3장, `server/README.md`: 작업 폴더 설명 갱신
+
+### 확인
+- 서버 단위 테스트 40개 PASS
+- `call_claude` 로 직접 물어봄: 새 폴더에서는 CLAUDE.md 내용이 안 보임(sees=false). 같은 시험을 옛 폴더(`TRAINER_CLAUDE_DIR=server/claude_work`)로 돌리면 CLAUDE.md 를 인용함(sees=true). 시험 자체가 누출을 잡아낸다는 대조 확인
+- GitHub 분석(`repo_ai.py`)은 클론 폴더가 레포 안(`server/repos`)이지만 `--setting-sources user` 라 프로젝트 CLAUDE.md 를 안 읽음 (같은 플래그로 `server/repos` 아래에서 실행해 확인). 수정 불필요
+
+### 참고
+- 수정 전에 시작한 면접은 `--resume` 이 옛 폴더 기준이라 서버를 다시 켜면 이어지지 않음. 서버 재시작 시 진행 중 면접은 원래도 사라지므로 영향 없음
+- 옛 `server/claude_work` 폴더는 지워도 됨 (gitignore 대상)
