@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(android/local.properties)",
+      "Write(android/local.properties)",
+      "Edit(server/logs/**)",
+      "Write(server/logs/**)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)"
+    ]
+  }
+}
