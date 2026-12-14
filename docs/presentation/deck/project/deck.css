@@ -126,7 +126,7 @@ section {
 .why { display: flex; gap: 24px; }
 .why .w { flex: 1; background: var(--gray); padding: 24px 28px; display: flex; flex-direction: column; gap: 8px; }
 .why .wt { font-size: 28px; font-weight: 700; color: var(--navy); }
-.why .wd { font-size: 26px; line-height: 1.5; color: var(--body); }
+.why .wd { font-size: 26px; word-break: keep-all; line-height: 1.5; color: var(--body); }
 .seq { display: flex; flex-direction: column; gap: 14px; }
 .seq .st { font-size: 28px; font-weight: 700; color: var(--ink); }
 .seq .row { display: flex; align-items: center; gap: 14px; }
@@ -170,3 +170,40 @@ section {
 /* 마무리 */
 .closing .two .panel { gap: 14px; }
 .closing .thanks { font-size: 64px; font-weight: 700; color: var(--ink); padding-top: 16px; }
+
+/* AI 면접관이 하는 일 */
+.aigrid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.aic { border: 2px solid var(--line); background: var(--paper); padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; }
+.aih { display: flex; align-items: center; gap: 16px; }
+.aic .ano { width: 44px; height: 44px; background: var(--navy); color: #FFFFFF; font-size: 26px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.aic .aname { font-size: 32px; font-weight: 700; color: var(--navy); }
+.aic .ain { font-size: 25px; color: var(--muted); }
+.aic .list { font-size: 27px; line-height: 1.45; padding-left: 34px; }
+.aic .list li { margin-bottom: 4px; }
+
+/* AI 에이전트 활용: 개발 단계 */
+.stages { display: flex; align-items: stretch; gap: 14px; }
+.stages > .arrow { align-self: center; flex: none; width: 36px; height: 26px; }
+.stg { flex: 1; border: 2px solid var(--line); background: var(--paper); padding: 26px 26px; display: flex; flex-direction: column; gap: 6px; }
+.stg .sn { font-size: 32px; font-weight: 700; color: var(--navy); }
+.stg .sd { font-size: 22px; color: var(--muted); }
+.stg .list { word-break: keep-all; font-size: 25px; line-height: 1.45; padding-left: 28px; padding-top: 6px; }
+.stg .list li { margin-bottom: 6px; }
+.note { font-size: 26px; font-weight: 700; color: var(--navy2); }
+
+/* AI 에이전트팀 구조 */
+.team { display: flex; align-items: center; gap: 12px; }
+.team > .arrow { flex: none; width: 34px; height: 24px; }
+.tn { flex: 1; border: 2px solid var(--line); background: var(--paper); padding: 20px 18px; display: flex; flex-direction: column; gap: 4px; }
+.tn .tk { font-size: 22px; font-weight: 700; color: var(--muted); }
+.tn h3 { font-size: 29px; font-weight: 700; color: var(--navy); }
+.tn .td { font-size: 23px; line-height: 1.45; color: var(--body); word-break: keep-all; }
+.tn.gate { background: var(--navy); border-color: var(--navy); }
+.tn.gate .tk { color: #C5D0E3; }
+.tn.gate h3, .tn.gate .td { color: #FFFFFF; }
+.tstack { flex: 1.15; display: flex; flex-direction: column; gap: 12px; }
+.tstack .tn { flex: none; }
+.loop { font-size: 26px; font-weight: 700; color: var(--navy2); background: var(--gray); padding: 14px 22px; }
+.tbl.team2 { font-size: 25px; }
+.tbl.team2 th, .tbl.team2 td { padding: 14px 18px; line-height: 1.4; word-break: keep-all; }
+.tbl.team2 .an { font-weight: 700; color: var(--navy); }
