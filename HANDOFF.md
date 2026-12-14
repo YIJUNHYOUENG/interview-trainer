@@ -91,10 +91,10 @@ python -m unittest discover -s tests -t .
 
 ## 발표 자료
 
-- 자세한 내용은 `docs/presentation/README.md` (덱 링크, 14장 구성, 고칠 때 지킬 것, 숫자 근거, 시연 영상 다시 찍기, PPTX 다시 만들기)
+- 자세한 내용은 `docs/presentation/README.md` (덱 링크, 15장 구성, 고칠 때 지킬 것, 숫자 근거, 시연 영상 다시 찍기, PPTX 다시 만들기)
 - 덱: https://claude.ai/artifact/H2YU9CxYtuLU1EPfcwtADd (같은 Claude 계정으로 열린다. 고칠 때는 여기를 고친다)
 - `docs/presentation/발표자료_개발자면접트레이너.pptx`: 덱을 그림으로 옮긴 PPTX(시연 영상·대본 포함), `대본.md`: 대본 모음
-- 발표 5분, 14장, 대본 합계 300초. 역할 분담 장은 "시연 영상 = 이준형"으로 바뀌었으니 발표 전에 이기건과 맞출 것
+- 발표 5분, 15장, 대본 합계 300초. 역할 분담 장은 "시연 영상 = 이준형"으로 바뀌었으니 발표 전에 이기건과 맞출 것
 
 ## 알아 둘 함정
 

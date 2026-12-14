@@ -1,29 +1,24 @@
 <section id="challenges">
-<h2 class="title">문제 해결 과정</h2>
-<p class="lead">개발하면서 부딪힌 세 가지 문제와 해결 방법</p>
-<div class="cards3">
-<div class="ccard">
+<h2 class="title">문제 해결 과정 1. AI 연동</h2>
+<p class="lead">AI가 규칙을 어기거나 위험한 일을 하지 않도록 서버가 통제</p>
+<div class="pcards">
+<div class="pc">
 <p class="tag">문제 1</p>
-<p class="q">AI가 질문 개수와 응답 형식을 잘 지키지 않음</p>
+<p class="q">AI가 면접 규칙과 응답 형식을 지키지 않음</p>
+<p class="why2"><b>원인</b> 질문 수와 꼬리질문 횟수를 AI에 맡기면 더 묻거나 일찍 끝내고, 응답 형식이 바뀌면 앱이 읽지 못함</p>
 <p class="tag">해결</p>
-<ul class="list"><li>질문과 꼬리질문 횟수는 서버가 직접 세고, 어기면 서버가 수정</li><li>응답 형식은 JSON 스키마로 고정</li></ul>
+<ul class="list"><li>질문과 꼬리질문 횟수는 서버가 직접 세고, 매번 고를 수 있는 선택지만 제시</li><li>AI가 어기면 서버가 바로잡고 한 번 더 요청</li><li>응답은 JSON 스키마로 형식 고정</li><li>리포트의 질문·답변·점수는 서버 기록을 그대로 사용</li></ul>
 <div class="res"><p class="rt">설정한 질문 수대로 면접이 끝나고, 앱은 항상 같은 형식의 응답을 받음</p></div>
 </div>
-<div class="ccard">
+<div class="pc">
 <p class="tag">문제 2</p>
-<p class="q">에뮬레이터 녹음은 소리가 작아 음성 인식이 잘 안 됨</p>
-<p class="tag">해결</p>
-<ul class="list"><li>작은 소리를 키우고, 질문과 기술 용어를 인식 힌트로 전달</li><li>무음 구간에서 생긴 엉뚱한 문장 제거</li></ul>
-<div class="res"><p class="big">53% → 38%</p><p class="rt">작은 소리의 글자 오류율 (합성 음성 시험)</p></div>
-</div>
-<div class="ccard">
-<p class="tag">문제 3</p>
 <p class="q">남의 레포에 숨은 지시로 PC 파일이 새어 나갈 수 있음</p>
+<p class="why2"><b>원인</b> GitHub 분석은 AI에게 파일 읽기 도구를 주는 유일한 기능이라, README에 숨긴 지시나 바깥 파일 링크에 속을 수 있음</p>
 <p class="tag">해결</p>
-<ul class="list"><li>AI에게 읽기 도구만 주고, 레포 폴더 밖은 읽기 거부</li><li>결과에 키나 PC 경로가 섞이면 제외</li></ul>
-<div class="res"><p class="rt">숨은 지시를 심은 폴더로 시험해 PC 파일 유출이 없음을 확인</p></div>
+<ul class="list"><li>github.com 공개 레포 주소만 받고, 크기 50MB·시간 5분으로 제한</li><li>내려받은 뒤 링크와 AI 설정 파일은 삭제</li><li>AI에게 읽기 도구만 주고, 레포 폴더 밖 읽기는 거부</li><li>결과에 키나 PC 경로가 섞이면 그 항목은 버림</li></ul>
+<div class="res"><p class="rt">숨은 지시와 바깥 링크를 심은 폴더로 시험해 PC 파일 유출이 없음을 확인</p></div>
 </div>
 </div>
 <div class="pn"></div>
-<aside>[25초] 부딪힌 문제는 세 가지였습니다. 첫째, AI가 질문 개수와 응답 형식을 잘 지키지 않아, 질문 수는 서버가 세고 형식은 고정했습니다. 둘째, 에뮬레이터 녹음은 소리가 작아, 소리를 키우고 용어 힌트를 넣어 글자 오류율을 53%에서 38%로 낮췄습니다. 셋째, 남의 레포를 분석할 때 PC 파일이 유출될 위험이 있어, 읽기 권한만 주고 폴더 밖은 막았습니다.</aside>
+<aside>[25초] 개발하면서 해결한 문제를 두 장으로 나눠 설명드리겠습니다. 첫째, AI가 질문 수와 응답 형식을 잘 지키지 않아, 횟수는 서버가 세고 형식은 고정했으며 어기면 서버가 바로잡게 했습니다. 둘째, 남의 레포에 숨은 지시로 PC 파일이 새어 나갈 수 있어, 읽기 도구만 주고 폴더 밖은 막았습니다.</aside>
 </section>
