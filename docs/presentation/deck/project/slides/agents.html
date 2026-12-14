@@ -1,0 +1,24 @@
+<section id="agents">
+<h2 class="title">AI 에이전트팀 활용</h2>
+<p class="lead">마무리 검수 단계에서 역할을 나눈 Claude Code 에이전트 5개 사용</p>
+<div class="flow">
+<div class="node"><h3>analyst</h3><p class="ndesc">수정할 부분과<br>영향 범위 분석</p></div>
+<div class="pipe"><p class="lbl">사람<br>승인</p><x-shape kind="arrow-right" class="arrow"></x-shape></div>
+<div class="node"><h3>implementer</h3><p class="ndesc">승인된 부분만 수정<br>커밋은 사람이 직접</p></div>
+<div class="pipe"><p class="lbl">동시<br>진행</p><x-shape kind="arrow-right" class="arrow"></x-shape></div>
+<div class="stack">
+<div class="node"><h3>tester</h3><p class="ndesc">테스트 작성과 실행</p></div>
+<div class="node"><h3>reviewer</h3><p class="ndesc">12개 항목으로<br>코드 검토</p></div>
+</div>
+<div class="pipe"><p class="lbl">결과<br>정리</p><x-shape kind="arrow-right" class="arrow"></x-shape></div>
+<div class="node"><h3>scribe</h3><p class="ndesc">진행 상황과<br>검수 기록 정리</p></div>
+</div>
+<table class="tbl res2">
+<tr class="hd"><th style="width:30%">검수 항목</th><th>결과</th></tr>
+<tr><td>서버 단위 테스트</td><td>40개 작성, 모두 통과</td></tr>
+<tr><td>개념 내용 검수</td><td>설명과 퀴즈에서 내용 오류 7건 발견</td></tr>
+<tr><td>실사용 점검</td><td>코드 문제 5건 발견, 그중 1건은 바로 수정</td></tr>
+</table>
+<div class="pn"></div>
+<aside>[20초] 마무리 검수는 AI 에이전트 다섯 개한테 역할을 나눠 맡겼습니다. 분석 에이전트가 고칠 곳을 정리하면 제가 보고 승인했고, 고친 다음에는 테스트랑 코드 리뷰를 동시에 돌렸습니다. 커밋은 제가 직접 했습니다. 그렇게 서버 테스트 40개를 만들고, 개념 오류 7건, 코드 문제 5건을 찾았습니다.</aside>
+</section>
