@@ -16,7 +16,7 @@
 | 덱 원본 | https://claude.ai/artifact/H2YU9CxYtuLU1EPfcwtADd — 같은 Claude 계정으로 열린다. **고칠 때는 여기를 고친다** |
 | `발표자료_개발자면접트레이너.pptx` | 덱을 그림으로 옮긴 PowerPoint. 8번 장에 시연 영상이 들어 있고 노트에 대본이 있다. 글자는 못 고친다 |
 | `대본.md` | 15장 대본 모음 (덱 노트와 같음) |
-| `deck/` | 덱 원본 파일 복사본(2026-12-14, 덱 버전 1797235497-c4ef). `project/slides/*.html` 이 장별 내용과 노트, `project/deck.css` 가 모양, `blob/` 이 앱 화면 그림 |
+| `deck/` | 덱 원본 파일 복사본(2026-12-14, 덱 버전 1797235823-29bc). `project/slides/*.html` 이 장별 내용과 노트, `project/deck.css` 가 모양, `blob/` 이 앱 화면 그림 |
 | `video/시연영상_임시_텍스트답변.mp4` | 지금 덱에 들어 있는 임시 시연 영상 |
 | `tools/render_slides.py` | `deck/` 을 PNG 로 그린다 (playwright + Chrome) |
 | `tools/make_pptx.py` | 그린 PNG + 노트 + 영상으로 PPTX 를 만든다 (python-pptx) |
